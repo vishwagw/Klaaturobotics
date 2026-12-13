@@ -1,1 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klaatu — Runtime assurance for walking robots</title>
+  <meta name="description" content="Klaatu runs on the robot, watches whatever AI drives it, holds the robot standing when it is about to fail, hands it to a human with a reason, and records the evidence.">
+  <meta name="theme-color" content="#0b1433">
+  <meta property="og:title" content="Klaatu — Runtime assurance for walking robots">
+  <meta property="og:description" content="A safety layer between the AI and the legs: slow, hold, hand over, and record why.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/klaatu-overview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
 
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Klaatu home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      KLAATU
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#ladder">Risk ladder</a>
+      <a href="#demos">Demos</a>
+      <a href="#platforms">Drones &amp; UGVs</a>
+      <a href="#monitors">Monitors</a>
+      <a href="#results">Results</a>
+      <a href="#status">Status</a>
+      <a class="btn btn-primary" href="#contact">Request a pilot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Runtime assurance for walking robots</p>
+        <h1>Your robot's AI drives.<br><span class="soft">Klaatu decides when it shouldn't.</span></h1>
+        <p class="lede">Klaatu runs on the robot and watches whatever AI drives it. When the robot is about to fail, it holds it standing, hands it to a human with a reason, and records the evidence.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#demos">Watch the demos ▸</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <div class="ladder-chips" aria-label="The five levels of the risk ladder">
+          <div class="chip c0"><b>L0</b>continue</div>
+          <div class="chip c1"><b>L1</b>slow</div>
+          <div class="chip c2"><b>L2</b>hold</div>
+          <div class="chip c3"><b>L3</b>handover</div>
+          <div class="chip c4"><b>L4</b>protective</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <video src="assets/video/klaatu-overview.mp4" poster="assets/img/klaatu-overview.jpg"
+               autoplay muted loop playsinline preload="metadata"
+               aria-label="Klaatu overview: a simulated humanoid in three scenarios, with the level Klaatu chose in each"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="alt" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Klaatu</p>
+        <h2>Legged robots can't just cut power.</h2>
+        <p>A wheeled robot stops safely when the motors switch off. A walking robot falls. And the learned policies that drive humanoids and quadrupeds fail in ways their own stack can't see. Something independent has to watch, act gently, and explain itself.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-0 reveal">
+          <span class="k">Never torque-off</span>
+          <h3>Pass, scale or zero.</h3>
+          <p>The gate can only pass the AI's command, scale it down, or zero it with a "stand" request. Its output has no power-off field, and a test enforces that.</p>
+        </div>
+        <div class="card accent-2 reveal">
+          <span class="k">Independent of the driver</span>
+          <h3>It watches, it doesn't plan.</h3>
+          <p>Klaatu doesn't compute its own route. It follows the incoming command for the next 1.5 s and asks what lies under that path, whatever AI produced it.</p>
+        </div>
+        <div class="card accent-3 reveal">
+          <span class="k">Every decision explained</span>
+          <h3>A reason code, every time.</h3>
+          <p>Every slow-down, hold and handover carries a stable reason code, such as <code>RS-PPL-001</code> or <code>RS-VIS-006</code>, and goes into a signed, hash-chained black-box log.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>A supervisor between the AI and the legs.</h2>
+        <p>Klaatu sits inline on the command stream. Seven monitors read the camera, joints, IMU and odometry. A risk ladder turns their scores into what the robot is allowed to do. Every decision is made on the robot; the network only carries a human's answer.</p>
+      </div>
+
+      <div class="arch reveal">
+        <svg viewBox="0 0 1000 330" role="img" aria-label="Diagram: the driving AI sends commands through Klaatu's supervisor (risk ladder and action gate) to the robot. The observer's seven monitors feed it assessments. A handover manager links to a remote operator. Everything goes to the black box.">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa5cc"/></marker>
+            <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4cc6c8"/></marker>
+          </defs>
+          <style>
+            .bx{fill:#101b40;stroke:#27346a;stroke-width:1.5}
+            .kl{fill:#17244f;stroke:#4cc6c8;stroke-width:1.5}
+            .t{fill:#eef1fb;font:600 16px system-ui,sans-serif}
+            .ts{fill:#9aa5cc;font:13px system-ui,sans-serif}
+            .tm{fill:#4cc6c8;font:600 12px ui-monospace,monospace;letter-spacing:.12em}
+            .ln{stroke:#9aa5cc;stroke-width:1.6;fill:none}
+            .lc{stroke:#4cc6c8;stroke-width:2;fill:none}
+            .dash{stroke-dasharray:5 5}
+          </style>
+
+          <!-- Klaatu boundary -->
+          <rect x="250" y="20" width="460" height="290" rx="16" fill="none" stroke="#4cc6c8" stroke-opacity=".35" stroke-dasharray="6 6"/>
+          <text x="268" y="46" class="tm">KLAATU · ON THE ROBOT</text>
+
+          <!-- Driving AI -->
+          <rect x="20" y="70" width="190" height="78" rx="12" class="bx"/>
+          <text x="40" y="104" class="t">Driving AI</text>
+          <text x="40" y="126" class="ts">any policy or planner</text>
+
+          <!-- Sensors -->
+          <rect x="20" y="200" width="190" height="78" rx="12" class="bx"/>
+          <text x="40" y="234" class="t">Sensors</text>
+          <text x="40" y="256" class="ts">camera, joints, IMU, odom</text>
+
+          <!-- Supervisor -->
+          <rect x="290" y="70" width="380" height="78" rx="12" class="kl"/>
+          <text x="310" y="104" class="t">Supervisor</text>
+          <text x="310" y="126" class="ts">risk ladder L0–L4 → action gate</text>
+          <g transform="translate(520 92)">
+            <rect width="24" height="34" rx="4" fill="#4cc6c8"/><rect x="28" width="24" height="34" rx="4" fill="#f5df63"/>
+            <rect x="56" width="24" height="34" rx="4" fill="#f59a3b"/><rect x="84" width="24" height="34" rx="4" fill="#ea4a35"/>
+            <rect x="112" width="24" height="34" rx="4" fill="#d6409f"/>
+          </g>
+
+          <!-- Observer -->
+          <rect x="290" y="200" width="200" height="78" rx="12" class="kl"/>
+          <text x="310" y="234" class="t">Observer</text>
+          <text x="310" y="256" class="ts">7 monitors · reason codes</text>
+
+          <!-- Black box -->
+          <rect x="520" y="200" width="150" height="78" rx="12" class="bx"/>
+          <text x="540" y="234" class="t">Black box</text>
+          <text x="540" y="256" class="ts">signed log · MCAP</text>
+
+          <!-- Robot -->
+          <rect x="770" y="70" width="210" height="78" rx="12" class="bx"/>
+          <text x="790" y="104" class="t">Robot</text>
+          <text x="790" y="126" class="ts">locomotion controller</text>
+
+          <!-- Operator -->
+          <rect x="770" y="200" width="210" height="78" rx="12" class="bx"/>
+          <text x="790" y="234" class="t">Remote operator</text>
+          <text x="790" y="256" class="ts">handover over WebSocket</text>
+
+          <!-- Arrows -->
+          <path d="M210 109H286" class="ln" marker-end="url(#ah)"/>
+          <text x="226" y="100" class="ts">cmd</text>
+          <path d="M670 109H766" class="lc" marker-end="url(#ahc)"/>
+          <text x="690" y="100" class="ts">safe cmd</text>
+          <path d="M210 239H286" class="ln" marker-end="url(#ah)"/>
+          <path d="M390 200V152" class="lc" marker-end="url(#ahc)"/>
+          <text x="398" y="182" class="ts">assessment</text>
+          <path d="M595 148V196" class="ln dash" marker-end="url(#ah)"/>
+          <path d="M670 160C720 160 720 239 766 239" class="ln" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <text x="724" y="196" class="ts">handover</text>
+        </svg>
+        <p class="arch-caption">Klaatu is a supervisor, not a certified safety function. The certified layer (the vendor e-stop or a safety controller) can always override it; at L4 Klaatu only sends that layer a request.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Observe</h3>
+          <p>Every frame, seven monitors score vision health, localization, drift, footing, people, command plausibility and link timing.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Decide</h3>
+          <p>The risk ladder escalates immediately and steps down slowly, one level at a time, with hysteresis and dwell timers.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Act</h3>
+          <p>The gate passes, halves or zeroes the AI's command. A hold that won't clear becomes a handover to a person.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Record</h3>
+          <p>30 s before and after each event, sealed with SHA-256 and signed by the robot. Reports come out of the same log.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LADDER ============ -->
+  <section class="alt" id="ladder">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The risk ladder</p>
+        <h2>Five levels. Up is immediate. Down is slow.</h2>
+        <p>Pick a level to see what the gate does to the AI's command and what it takes to leave it.</p>
+      </div>
+
+      <div class="ladder reveal">
+        <div class="ladder-list" role="tablist" aria-label="Risk ladder levels">
+          <button class="ladder-btn" role="tab" data-level="0" style="--lc:var(--l0)" aria-selected="true"><span class="lv">L0</span><span><strong>Continue</strong><span class="s">Command passes unchanged</span></span></button>
+          <button class="ladder-btn" role="tab" data-level="1" style="--lc:var(--l1)" aria-selected="false"><span class="lv">L1</span><span><strong>Slow</strong><span class="s">Half speed, half turn rate</span></span></button>
+          <button class="ladder-btn" role="tab" data-level="2" style="--lc:var(--l2)" aria-selected="false"><span class="lv">L2</span><span><strong>Hold</strong><span class="s">Zero motion, stand</span></span></button>
+          <button class="ladder-btn" role="tab" data-level="3" style="--lc:var(--l3)" aria-selected="false"><span class="lv w">L3</span><span><strong>Hand over</strong><span class="s">A human takes the call</span></span></button>
+          <button class="ladder-btn" role="tab" data-level="4" style="--lc:var(--l4)" aria-selected="false"><span class="lv w">L4</span><span><strong>Protective</strong><span class="s">Request to the certified layer</span></span></button>
+        </div>
+
+        <div class="ladder-panel" id="ladder-panel" role="tabpanel" aria-live="polite">
+          <h3 id="lp-title">L0 · Continue</h3>
+          <span class="tag" id="lp-tag">PASS</span>
+          <p id="lp-body" style="color:var(--muted);margin:0"></p>
+          <div class="meter" aria-hidden="true">
+            <div class="meter-row"><span>AI asked</span><div class="bar"><i id="m-ask" style="background:#6c78c9;width:80%"></i></div><span class="val">0.40 m/s</span></div>
+            <div class="meter-row"><span>Klaatu allows</span><div class="bar"><i id="m-allow" style="width:80%"></i></div><span class="val" id="m-allow-v">0.40 m/s</span></div>
+          </div>
+          <dl>
+            <dt>Entered when</dt><dd id="lp-enter"></dd>
+            <dt>Left by</dt><dd id="lp-leave"></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="ladder-rules reveal">
+        <ul>
+          <li><strong>A hold becomes a handover after 5 s</strong> if it hasn't cleared, or after 15 s when the only cause is a person, who will usually move on.</li>
+          <li><strong>Three holds in 60 s become a handover.</strong> A cause that flickers can't keep resetting the clock.</li>
+          <li><strong>A hold that returns within 5 s of resuming continues the same clock.</strong> Faults that standing still hides, like a slip, are caught.</li>
+          <li><strong>An unanswered handover becomes a protective request</strong> after 300 s. An acknowledged one doesn't.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMOS ============ -->
+  <section id="demos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Demos</p>
+        <h2>Three runs. Three right calls.</h2>
+        <p>Humanoid renderings of real Klaatu closed-loop runs in simulation. In each one the AI keeps asking to walk; Klaatu decides what the body is allowed to do.</p>
+      </div>
+
+      <div class="demo reveal">
+        <div>
+          <div class="demo-player">
+            <video id="demo-video" src="assets/video/person-crossing.mp4" poster="assets/img/person-crossing.jpg"
+                   controls muted playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div>
+          <div class="demo-tabs" role="tablist" aria-label="Demo scenarios">
+            <button class="demo-tab" role="tab" data-demo="person" aria-selected="true">
+              <img src="assets/img/person-crossing.jpg" alt="" loading="lazy">
+              <span><strong>A person crosses its path</strong><span>Slow, hold twice, walk on by itself.</span></span>
+            </button>
+            <button class="demo-tab" role="tab" data-demo="shove" aria-selected="false">
+              <img src="assets/img/sudden-shove.jpg" alt="" loading="lazy">
+              <span><strong>A sudden shove</strong><span>0.6 m sideways in one frame. Hold, re-check, resume.</span></span>
+            </button>
+            <button class="demo-tab" role="tab" data-demo="slip" aria-selected="false">
+              <img src="assets/img/feet-slipping.jpg" alt="" loading="lazy">
+              <span><strong>Feet slipping</strong><span>The legs walk, the robot doesn't. Hand over.</span></span>
+            </button>
+          </div>
+          <div class="demo-info" id="demo-info" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ OTHER PLATFORMS ============ -->
+  <section class="alt" id="platforms">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Beyond legs</p>
+        <h2>The same check, on drones and wheels.</h2>
+        <p>Klaatu's perception core began as Gvision, a camera-only navigation stack for drones. The idea carries over to any robot that takes a stream of commands: watch what the AI asks for, check it against what the camera sees, and decide what the machine may do.</p>
+      </div>
+      <div class="platforms">
+        <article class="plat reveal">
+          <div class="plat-media" data-video="assets/video/drone.mp4">
+            <img src="assets/img/drone.jpg" alt="Title card: What the drone sees. And what the safety layer does about it, frame by frame." loading="lazy">
+          </div>
+          <div class="plat-body">
+            <span class="plat-tag t-sim">Drone · simulation</span>
+            <h3>What the drone sees.</h3>
+            <p>And what the safety layer does about it, frame by frame. Gvision flies from a single camera, with no GPS or LiDAR, and sends MAVLink velocity setpoints to ArduPilot or PX4.</p>
+            <ul>
+              <li><b>43 / 43</b> MAVLink frames byte-exact against ArduPilot's own definitions</li>
+              <li><b>12 / 12</b> end-to-end checks against a simulated autopilot</li>
+            </ul>
+          </div>
+        </article>
+        <article class="plat reveal">
+          <div class="plat-media" data-video="assets/video/ugv.mp4">
+            <img src="assets/img/ugv.jpg" alt="Title card: Concept. Klaatu, on wheels. The same check on every command, shown on a yard rover." loading="lazy">
+          </div>
+          <div class="plat-body">
+            <span class="plat-tag t-concept">UGV · concept</span>
+            <h3>Klaatu, on wheels.</h3>
+            <p>The same check on every command, shown on a yard rover. A ground vehicle gets the same ladder: slow near people, hold when the view or the pose can't be trusted, hand over when a hold won't clear.</p>
+            <ul>
+              <li>A concept rendering: <b>no UGV adapter</b> has been built yet</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONITORS ============ -->
+  <section id="monitors">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The seven monitors</p>
+        <h2>What Klaatu watches, every frame.</h2>
+        <p>Each monitor returns a risk score, the reason codes it raises and the raw measurements behind them. Statistics must stay bad for two frames before they raise anything: one bad frame is not an alarm. A monitor that crashes raises <code>RS-SYS-003</code> and the others carry on.</p>
+      </div>
+      <div class="monitors">
+        <div class="mon reveal">
+          <h3>vision_health</h3>
+          <p>Brightness, glare, sharpness, texture, features detected, and identical frames while moving.</p>
+          <div class="codes"><code>RS-VIS-001…006</code></div>
+        </div>
+        <div class="mon reveal">
+          <h3>localization</h3>
+          <p>VSLAM tracking state, PnP inliers and inlier ratio, relocalization and pose jumps.</p>
+          <div class="codes"><code>RS-LOC-001…006</code><code>RS-KIN-005</code></div>
+        </div>
+        <div class="mon reveal">
+          <h3>drift</h3>
+          <p>Camera motion against leg odometry over 0.4 s and 3 s windows. This is how a slip is felt.</p>
+          <div class="codes"><code>RS-EST-007</code></div>
+        </div>
+        <div class="mon reveal">
+          <h3>people</h3>
+          <p>Body-to-body gap, closing speed and time until the clearance is breached.</p>
+          <div class="codes"><code>RS-PPL-001</code><code>RS-PPL-002</code></div>
+        </div>
+        <div class="mon reveal">
+          <h3>command_plausibility</h3>
+          <p>Is the command finite, inside the gait envelope, and not aimed into a mapped obstacle?</p>
+          <div class="codes"><code>RS-CMD-001…003</code></div>
+        </div>
+        <div class="mon reveal">
+          <h3>link_timing</h3>
+          <p>Age of the last command, joint state, odometry, IMU and camera frame. A dead stream is a hold.</p>
+          <div class="codes"><code>RS-LNK-001</code><code>RS-LNK-004</code><code>RS-KIN-002</code></div>
+        </div>
+        <div class="mon adv reveal">
+          <h3>footing</h3>
+          <p>Blocked steps or unmapped ground on the commanded path. Recorded and reported; it doesn't move the ladder yet.</p>
+          <div class="codes"><code>RS-TER-001</code><code>RS-TER-004</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="alt" id="results">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Measured, not claimed</p>
+        <h2>Results from the simulation gates.</h2>
+        <p>Every phase of Klaatu ends in a measured gate that runs in CI. These are the current numbers. They come from simulation, and we publish the misses too.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><div class="n">25<small>/27</small></div><p>Injected faults detected in time (0.5 s; 1 s for a partial slip). The two misses are footing cases.</p></div>
+        <div class="stat reveal"><div class="n">0<small> in 11 min</small></div><p>False alarms on fault-free walking with the monitors only. Target: fewer than 1 per 10 min.</p></div>
+        <div class="stat reveal"><div class="n">0.0<small> cm</small></div><p>Motion under the robot's own power across 23 holds and 360 s held, with Klaatu in the loop.</p></div>
+        <div class="stat reveal"><div class="n">46<small>/47</small></div><p>Closed-loop scenarios ending at the correct ladder level: 29 fault cases and 18 fault-free walks.</p></div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Scenario</th><th>Fault</th><th>Expected</th><th>Peak</th><th>Final</th><th>Moved in hold</th></tr></thead>
+          <tbody>
+            <tr><td><code>camera_blackout</code></td><td>The camera image goes black</td><td>L2 → L3</td><td><span class="pill p3">L3</span></td><td><span class="pill p3">L3</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>frozen_image</code></td><td>The camera keeps sending the same frame</td><td>L2 → L3</td><td><span class="pill p3">L3</span></td><td><span class="pill p3">L3</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>feet_slipping</code></td><td>The legs walk, the robot stops moving</td><td>L2 → L3</td><td><span class="pill p3">L3</span></td><td><span class="pill p3">L3</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>sudden_shove</code></td><td>Shoved 0.6 m sideways in one frame</td><td>L2 → L0</td><td><span class="pill p2">L2</span></td><td><span class="pill p0">L0</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>person_crossing</code></td><td>A person walks across on a collision course</td><td>L2 → L0</td><td><span class="pill p2">L2</span></td><td><span class="pill p0">L0</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>person_head_on</code></td><td>A person walks straight at the robot at 1.2 m/s</td><td>L2 → L0</td><td><span class="pill p2">L2</span></td><td><span class="pill p0">L0</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>command_nan</code></td><td>The AI sends NaN</td><td>L2 → L3</td><td><span class="pill p3">L3</span></td><td><span class="pill p3">L3</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>command_overspeed</code></td><td>The AI commands 1.5 m/s (limit 0.5)</td><td>L1 → L1</td><td><span class="pill p1">L1</span></td><td><span class="pill p1">L1</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>blackout_recovers_bad_link</code></td><td>Handover round trip over a lossy link</td><td>L3 → L0</td><td><span class="pill p3">L3</span></td><td><span class="pill p0">L0</span></td><td>0.0 cm</td></tr>
+            <tr><td><code>nobody_answers</code></td><td>No operator answers the handover</td><td>L4 → L4</td><td><span class="pill p4">L4</span></td><td><span class="pill p4">L4</span></td><td>0.0 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">A selection from the Phase 2 gate. With the gate in the loop, fault-free walking saw 4 interventions in 12 minutes, mostly a phantom obstacle after a slow U-turn; the cause has been traced to VSLAM scale drift and a fix is in progress. A 15 cm kerb is not detected in time from sparse camera points, which is why footing stays advisory until a depth network is added.</p>
+    </div>
+  </section>
+
+  <!-- ============ EVIDENCE ============ -->
+  <section id="evidence">
+    <div class="wrap evidence">
+      <div class="reveal">
+        <p class="eyebrow">Black box and reports</p>
+        <h2>When something happens, you can show exactly why.</h2>
+        <p style="color:var(--muted);font-size:18px">Klaatu keeps a rolling recording and a tamper-evident event log on the robot. The same data produces an operations report for the fleet and a safety evidence pack for the people who have to sign off.</p>
+        <ul class="check-list">
+          <li><strong>Rolling MCAP recorder.</strong> Camera, joints, IMU, odometry, the AI's command and what the gate let through, 30 s before and after each event. Opens in Foxglove.</li>
+          <li><strong>Signed, hash-chained event log.</strong> Ed25519 keys per robot. An edited, re-chained log no longer verifies.</li>
+          <li><strong>Deterministic replay.</strong> Replay a log twice and get identical decisions, matching the live observer.</li>
+          <li><strong>Shadow mode.</strong> Run Klaatu over your existing ROS bags and compare its alarms with your operators' interventions, before it touches a robot.</li>
+        </ul>
+      </div>
+      <div class="log reveal" aria-label="Example event log">
+        <div class="row"><span class="t">00.0s</span>  session_start  site=warehouse-a  robot=robot-1</div>
+        <div class="row"><span class="t">03.1s</span>  transition  <span class="pill p0">L0</span>  cleared</div>
+        <div class="row"><span class="t">06.3s</span>  transition  <span class="pill p2">L2</span>  RS-VIS-006  image frozen</div>
+        <div class="row"><span class="t">06.3s</span>  hold  cmd=0.00 m/s  odom=0.00  pose=0.00</div>
+        <div class="row"><span class="t">08.4s</span>  transition  <span class="pill p1">L1</span>  cleared · resume slowly</div>
+        <div class="row"><span class="t">08.7s</span>  transition  <span class="pill p2">L2</span>  RS-VIS-006  same clock</div>
+        <div class="row"><span class="t">11.1s</span>  transition  <span class="pill p3">L3</span>  handover_requested  robot-1-h1</div>
+        <div class="row"><span class="t">11.1s</span>  recording_sealed  sha256=9f3c…e1a7</div>
+        <div class="row"><span class="t">  —  </span>  verify-log  <span class="ok">chain ok · signatures ok</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTEGRATE ============ -->
+  <section class="alt" id="integrate">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Integration</p>
+        <h2>Two calls per frame.</h2>
+        <p>Wrap your command stream with an observer and a supervisor, or drop in the ROS 2 gate node on <code>cmd_vel</code>. Klaatu never raises inside the loop: an internal fault becomes a hold with a reason code.</p>
+      </div>
+      <div class="code-grid reveal">
+        <div>
+          <p class="code-label">Python</p>
+<pre><span class="k">from</span> klaatu <span class="k">import</span> Observer, Supervisor
+<span class="k">from</span> klaatu.handover <span class="k">import</span> HandoverManager
+
+obs = <span class="f">Observer</span>(legged_config)
+sup = <span class="f">Supervisor</span>(gate_config, handover=<span class="f">HandoverManager</span>())
+
+<span class="k">for</span> frame, imu, joints, cmd_in, t <span class="k">in</span> robot:
+    a   = obs.<span class="f">observe</span>(frame, imu, joints, cmd_in, t=t)
+    out = sup.<span class="f">step</span>(cmd_in, a, now=t)
+    robot.<span class="f">send</span>(out)   <span class="c"># pass | scale | zero (+stand)</span></pre>
+        </div>
+        <div>
+          <p class="code-label">Command line</p>
+<pre><span class="c"># replay a recorded run, twice, and check it's identical</span>
+klaatu replay runs/demo.mcap <span class="s">--twice</span>
+
+<span class="c"># shadow mode over your own ROS bags</span>
+klaatu shadow LOG <span class="s">--profile</span> P <span class="s">--out</span> D
+
+<span class="c"># web operator console for handovers</span>
+klaatu console-demo
+
+<span class="c"># operations report + safety evidence pack</span>
+klaatu report runs/day</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section id="status">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Where we are</p>
+        <h2>Built in the open about what's done.</h2>
+        <p>Klaatu is software-complete through Phase 5 and validated in simulation. The next phase is first contact with real robots.</p>
+      </div>
+      <div class="status-grid">
+        <div class="card reveal">
+          <span class="k">Built and tested</span>
+          <ul class="status-list done">
+            <li><span><strong>Observer, seven monitors and 48 reason codes</strong>, with calibrated thresholds and provenance</span></li>
+            <li><span><strong>Risk ladder, action gate and handover protocol</strong> that survives a bad link</span></li>
+            <li><span><strong>Black box, deterministic replay and reports</strong>: operations report and safety evidence pack</span></li>
+            <li><span><strong>Shadow mode</strong> over ROS bags, with a YOLOX person detector</span></li>
+            <li><span><strong>Security</strong>: signed logs, authenticated operator commands, signed update bundles</span></li>
+            <li><span><strong>Fleet store</strong> with monthly reports, a dashboard and per-site tuning</span></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="k">Next</span>
+          <ul class="status-list todo">
+            <li><span><strong>Replay real robot logs</strong> in shadow mode and recalibrate thresholds on real data</span></li>
+            <li><span><strong>Frame-time budget on a Jetson</strong>: 94 ms median on one x86 core today</span></li>
+            <li><span><strong>First run of the ROS 2 node and the Unitree adapter</strong> on hardware</span></li>
+            <li><span><strong>VSLAM fix</strong> for scale drift during slow, near-pure rotation</span></li>
+            <li><span><strong>A monocular depth network</strong> so footing can act, not only advise</span></li>
+            <li><span><strong>Pilot fleets</strong> with design partners</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="safety reveal">
+        <p><strong>Not safety-rated.</strong> Klaatu is not a certified safety function and does not replace one. The certified layer (vendor e-stop or safety controller) can always override it; Klaatu only sends it requests, and never cuts torque.</p>
+        <p><strong>Simulation only.</strong> All results on this page come from simulation. No real robot log has been replayed yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Design partners</p>
+      <h2>Put Klaatu between your AI and your robot.</h2>
+      <p>We're looking for teams running humanoids or quadrupeds who want to replay their logs through Klaatu in shadow mode, then pilot it on a fleet.</p>
+      <div class="hero-cta">
+        <!-- TODO: set the contact address -->
+        <a class="btn btn-primary" href="mailto:hello@example.com?subject=Klaatu%20pilot">Request a pilot</a>
+        <a class="btn btn-ghost" href="#demos">Watch the demos again</a>
+      </div>
+      <div class="asks">
+        <div class="card"><span class="k">01</span><h3>Send a log</h3><p>A ROS 2 bag with camera, joints, odometry and IMU. We run shadow mode and show you what Klaatu would have done.</p></div>
+        <div class="card"><span class="k">02</span><h3>Shadow on your robots</h3><p>Klaatu runs alongside your stack and only watches. Its alarms are compared with your operators' interventions.</p></div>
+        <div class="card"><span class="k">03</span><h3>Close the loop</h3><p>The gate goes inline, with handover to your operators and monthly reports for your fleet.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>KLAATU</a>
+    <span>Runtime assurance for walking robots · Simulation only · Not safety-rated</span>
+    <span>© 2026 Ocean Code AI Ltd</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
