@@ -27,6 +27,7 @@
       <a href="#how">How it works</a>
       <a href="#ladder">Risk ladder</a>
       <a href="#demos">Demos</a>
+      <a href="#platforms">Drones &amp; UGVs</a>
       <a href="#monitors">Monitors</a>
       <a href="#results">Results</a>
       <a href="#status">Status</a>
@@ -279,8 +280,49 @@
     </div>
   </section>
 
+
+  <!-- ============ OTHER PLATFORMS ============ -->
+  <section class="alt" id="platforms">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Beyond legs</p>
+        <h2>The same check, on drones and wheels.</h2>
+        <p>Klaatu's perception core began as Gvision, a camera-only navigation stack for drones. The idea carries over to any robot that takes a stream of commands: watch what the AI asks for, check it against what the camera sees, and decide what the machine may do.</p>
+      </div>
+      <div class="platforms">
+        <article class="plat reveal">
+          <div class="plat-media" data-video="assets/video/drone.mp4">
+            <img src="assets/img/drone.jpg" alt="Title card: What the drone sees. And what the safety layer does about it, frame by frame." loading="lazy">
+          </div>
+          <div class="plat-body">
+            <span class="plat-tag t-sim">Drone · simulation</span>
+            <h3>What the drone sees.</h3>
+            <p>And what the safety layer does about it, frame by frame. Gvision flies from a single camera, with no GPS or LiDAR, and sends MAVLink velocity setpoints to ArduPilot or PX4.</p>
+            <ul>
+              <li><b>43 / 43</b> MAVLink frames byte-exact against ArduPilot's own definitions</li>
+              <li><b>12 / 12</b> end-to-end checks against a simulated autopilot</li>
+            </ul>
+          </div>
+        </article>
+        <article class="plat reveal">
+          <div class="plat-media" data-video="assets/video/ugv.mp4">
+            <img src="assets/img/ugv.jpg" alt="Title card: Concept. Klaatu, on wheels. The same check on every command, shown on a yard rover." loading="lazy">
+          </div>
+          <div class="plat-body">
+            <span class="plat-tag t-concept">UGV · concept</span>
+            <h3>Klaatu, on wheels.</h3>
+            <p>The same check on every command, shown on a yard rover. A ground vehicle gets the same ladder: slow near people, hold when the view or the pose can't be trusted, hand over when a hold won't clear.</p>
+            <ul>
+              <li>A concept rendering: <b>no UGV adapter</b> has been built yet</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ MONITORS ============ -->
-  <section class="alt" id="monitors">
+  <section id="monitors">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">The seven monitors</p>
@@ -328,7 +370,7 @@
   </section>
 
   <!-- ============ RESULTS ============ -->
-  <section id="results">
+  <section class="alt" id="results">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Measured, not claimed</p>
@@ -365,7 +407,7 @@
   </section>
 
   <!-- ============ EVIDENCE ============ -->
-  <section class="alt" id="evidence">
+  <section id="evidence">
     <div class="wrap evidence">
       <div class="reveal">
         <p class="eyebrow">Black box and reports</p>
@@ -393,7 +435,7 @@
   </section>
 
   <!-- ============ INTEGRATE ============ -->
-  <section id="integrate">
+  <section class="alt" id="integrate">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Integration</p>
@@ -433,7 +475,7 @@ klaatu report runs/day</pre>
   </section>
 
   <!-- ============ STATUS ============ -->
-  <section class="alt" id="status">
+  <section id="status">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Where we are</p>

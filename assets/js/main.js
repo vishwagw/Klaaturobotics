@@ -138,6 +138,20 @@
     showDemo(dbtns[0], false);
   }
 
+  // ---- Drone / UGV cards: swap the title card for the video once the file exists ----
+  document.querySelectorAll(".plat-media[data-video]").forEach(function (box) {
+    var src = box.getAttribute("data-video");
+    if (!window.fetch || location.protocol === "file:") return;
+    fetch(src, { method: "HEAD" }).then(function (r) {
+      if (!r.ok) return;
+      var img = box.querySelector("img");
+      var v = document.createElement("video");
+      v.src = src; v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+      if (img) { v.poster = img.getAttribute("src"); v.setAttribute("aria-label", img.alt); }
+      box.replaceChildren(v);
+    }).catch(function () {});
+  });
+
   // ---- Reveal on scroll ----
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

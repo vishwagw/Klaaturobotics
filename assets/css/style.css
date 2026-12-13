@@ -344,3 +344,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 .asks .card p { font-size: 16px; margin: 0; max-width: none; }
 .nav-links a.btn-primary { color: #06203a; }
 .log .t { font-family: var(--mono); font-size: 12.5px; }
+
+/* ---------- Other platforms (drone, UGV) ---------- */
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.plat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.plat-media { aspect-ratio: 1 / 1; background: #0b1433; border-bottom: 1px solid var(--line); }
+.plat-media img, .plat-media video { width: 100%; height: 100%; object-fit: contain; }
+.plat-body { padding: 24px 26px 28px; }
+.plat-body h3 { font-size: 22px; margin: 12px 0 8px; }
+.plat-body p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.plat-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.plat-body li { font-size: 14px; color: var(--muted); padding-left: 12px; border-left: 3px solid var(--line); }
+.plat-body li b { color: var(--text); }
+.plat-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 5px; padding: 3px 8px; }
+.t-sim { background: rgba(76, 198, 200, 0.15); color: var(--l0); }
+.t-concept { background: var(--l4); color: #fff; }
+@media (max-width: 760px) { .platforms { grid-template-columns: 1fr; } }
